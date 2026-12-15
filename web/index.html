@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guitar AI Studio — Гармония, Стемы и Табулатуры</title>
-  <link rel="stylesheet" href="style.css?v=3.0">
+  <link rel="stylesheet" href="style.css?v=7.0">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -31,6 +31,21 @@
           <span>📁 Загрузить песню</span>
           <input type="file" id="audioUpload" accept="audio/*" style="display: none;">
         </label>
+      </div>
+
+      <!-- Right Header: 3-Stripes Burger Button for User Profile -->
+      <div class="header-right">
+        <button id="btnProfileToggle" class="btn-profile-toggle" title="Профиль и сохраненные песни">
+          <div class="header-user-preview" id="headerUserPreview">
+            <span class="preview-avatar" id="headerAvatar">🎸</span>
+            <span class="preview-name" id="headerUsername">Вход / Профиль</span>
+          </div>
+          <div class="burger-lines" aria-label="Меню профиля">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </button>
       </div>
     </header>
 
@@ -162,12 +177,50 @@
             <button id="btnPlay" class="btn btn-primary btn-play">
               <span id="playIcon">▶</span> <span id="playText">Играть</span>
             </button>
-            <button id="btnLoopRegion" class="btn btn-secondary" title="Зациклить выбранный отрезок">
-              🔄 Петля A-B
-            </button>
-            <button id="btnResetRegion" class="btn btn-secondary" title="Сбросить выделение">
+            <button id="btnResetRegion" class="btn btn-secondary" title="Сбросить выделение на всю песню">
               Выделить всё
             </button>
+          </div>
+
+          <!-- Loop A-B Manual Timecode Controls -->
+          <div class="loop-controller-box" id="loopControllerBox">
+            <button id="btnLoopRegion" class="btn btn-secondary btn-loop-toggle" title="Включить / выключить зацикливание отрезка A-B">
+              <span class="loop-icon">🔄</span>
+              <span id="loopBtnText">Петля A-B</span>
+            </button>
+
+            <div class="loop-inputs-group">
+              <div class="timecode-field">
+                <span class="timecode-label">От (A):</span>
+                <div class="input-with-cur">
+                  <input type="text" id="loopStartInput" class="timecode-input" placeholder="00:00.0" value="00:00.0" title="Начало петли (формат: 00:06.0 или секунды 6.0)">
+                  <button id="btnSetStartNow" class="btn-time-now" title="Установить текущую позицию трека как точку A">📍</button>
+                </div>
+              </div>
+
+              <div class="timecode-field">
+                <span class="timecode-label">До (B):</span>
+                <div class="input-with-cur">
+                  <input type="text" id="loopEndInput" class="timecode-input" placeholder="00:03.0" value="00:03.0" title="Конец петли (формат: 00:14.0 или секунды 14.0)">
+                  <button id="btnSetEndNow" class="btn-time-now" title="Установить текущую позицию трека как точку B">📍</button>
+                </div>
+              </div>
+
+              <button id="btnApplyLoop" class="btn btn-small btn-secondary btn-apply-loop" title="Применить таймкоды к петле и графику">
+                ✓ Применить
+              </button>
+            </div>
+          </div>
+
+          <!-- Playback Speed Controls (0.5x, 0.75x, 1.0x, 1.25x) -->
+          <div class="speed-controller-box" id="speedControllerBox" title="Скорость воспроизведения (тональность сохраняется)">
+            <span class="speed-label">Скорость:</span>
+            <div class="speed-btn-group" id="speedBtnGroup">
+              <button class="btn-speed" data-speed="0.5">0.5x</button>
+              <button class="btn-speed" data-speed="0.75">0.75x</button>
+              <button class="btn-speed active" data-speed="1.0">1.0x</button>
+              <button class="btn-speed" data-speed="1.25">1.25x</button>
+            </div>
           </div>
 
           <div class="playback-extra">
@@ -207,14 +260,96 @@
         <!-- Tab Result Area -->
         <div class="tabs-result-container">
           <div class="tab-toolbar">
-            <span class="tab-info" id="tabStatus">Табулатура пока не сгенерирована</span>
+            <span class="tab-info" id="tabStatus">
+              <span class="tab-status-pill"><span class="status-dot"></span> Выберите фрагмент для снятия табов</span>
+            </span>
+
+            <!-- Tab View Mode Switcher (Always visible!) -->
+            <div class="tab-view-switcher" id="tabViewSwitcher">
+              <button id="btnViewVisual" class="view-btn active" data-view="visual">🎸 Интерактивный таб</button>
+              <button id="btnViewFretboard" class="view-btn" data-view="fretboard">🎼 Гриф гитары</button>
+              <button id="btnViewAscii" class="view-btn" data-view="ascii">📄 Текст (ASCII)</button>
+            </div>
+
             <div class="tab-actions" id="tabActions" style="display: none;">
+              <button id="btnPlayTabSnippet" class="btn btn-small btn-accent" title="Проиграть выделенный фрагмент с подсветкой нот">▶ Проиграть отрывок</button>
+              <button id="btnSaveToProfile" class="btn btn-small btn-save-profile" title="Сохранить эту песню и табы в свой профиль">⭐ Сохранить в профиль</button>
               <button id="btnCopyTab" class="btn btn-small btn-secondary">📋 Скопировать</button>
               <button id="btnDownloadTab" class="btn btn-small btn-secondary">💾 Сохранить .txt</button>
             </div>
           </div>
 
-          <div class="ascii-tab-viewer" id="tabViewer">
+          <!-- 1. Visual Interactive Tab Stave -->
+          <div class="visual-tab-viewer" id="visualTabViewer">
+            <div class="visual-tab-header">
+              <span class="visual-tab-title">Интерактивная табулатура • Кликните на любую ноту для перехода</span>
+              <div class="visual-tab-legend">
+                <span class="legend-item"><span class="legend-badge active">3</span> Играет сейчас</span>
+                <span class="legend-item"><span class="legend-badge">3</span> Нота на ладу</span>
+              </div>
+            </div>
+            <div class="visual-tab-scroll" id="visualTabScroll">
+              <div class="visual-tab-canvas-wrapper" id="visualTabCanvasWrapper">
+                <!-- String Labels Column (e, B, G, D, A, E) -->
+                <div class="string-labels-col" id="stringLabelsCol">
+                  <div class="string-label-badge" data-string="1">e</div>
+                  <div class="string-label-badge" data-string="2">B</div>
+                  <div class="string-label-badge" data-string="3">G</div>
+                  <div class="string-label-badge" data-string="4">D</div>
+                  <div class="string-label-badge" data-string="5">A</div>
+                  <div class="string-label-badge" data-string="6">E</div>
+                </div>
+
+                <!-- Tab Tracks Area with Strings & Notes -->
+                <div class="tab-tracks-area" id="tabTracksArea">
+                  <!-- 6 Guitar String Lines -->
+                  <div class="tab-string-line line-str-1"></div>
+                  <div class="tab-string-line line-str-2"></div>
+                  <div class="tab-string-line line-str-3"></div>
+                  <div class="tab-string-line line-str-4"></div>
+                  <div class="tab-string-line line-str-5"></div>
+                  <div class="tab-string-line line-str-6"></div>
+
+                  <!-- Playhead Cursor Line -->
+                  <div class="tab-playhead" id="tabPlayhead" style="display: none;"></div>
+
+                  <!-- Container for Dynamic Note Slices -->
+                  <div class="tab-notes-container" id="tabNotesContainer"></div>
+
+                  <!-- Empty State Overlay on initial load -->
+                  <div class="tab-empty-overlay" id="tabEmptyOverlay">
+                    <div class="empty-glow-circle">🎸</div>
+                    <div class="empty-text-group">
+                      <h3>Интерактивный нотный стан готов</h3>
+                      <p>Выделите фрагмент риффа или соло на аудиоволне выше и нажмите</p>
+                      <button id="btnQuickExtract" class="btn btn-small btn-accent">⚡ Снять табы кусочка</button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Interactive Guitar Fretboard -->
+          <div class="fretboard-viewer" id="fretboardViewer">
+            <div class="fretboard-header">
+              <span class="fretboard-title">Виртуальный гриф гитары (Frets 0 – 15)</span>
+              <div class="fretboard-current-info" id="fretboardCurrentInfo">
+                <span class="cur-note-tag">Активная нота:</span>
+                <span class="cur-note-val" id="fretboardActiveNoteName">—</span>
+                <span class="cur-pos-val" id="fretboardActivePos">—</span>
+              </div>
+            </div>
+
+            <div class="fretboard-neck-wrapper">
+              <div class="guitar-fretboard" id="guitarFretboard">
+                <!-- Will be dynamically populated with frets, strings, markers, and active dots -->
+              </div>
+            </div>
+          </div>
+
+          <!-- 3. Classic ASCII Tab View -->
+          <div class="ascii-tab-viewer" id="tabViewer" style="display: none;">
             <pre id="asciiTabContent">e|----------------------------------------------------------|
 B|  Выделите фрагмент песни на аудиоволне выше                |
 G|  и нажмите «Снять табы кусочка»                          |
@@ -238,11 +373,140 @@ E|----------------------------------------------------------|</pre>
     </footer>
   </div>
 
+  <!-- Profile & Saved Songs Slide Drawer (Открывается по 3 полосочкам справа) -->
+  <div class="profile-drawer-backdrop" id="profileBackdrop"></div>
+  <aside class="profile-drawer" id="profileDrawer" aria-hidden="true">
+    <!-- Drawer Header -->
+    <div class="drawer-header">
+      <div class="drawer-title">
+        <span class="drawer-icon">👤</span>
+        <span id="drawerTitleText">Профиль музыканта</span>
+      </div>
+      <button class="btn-close-drawer" id="btnCloseDrawer" title="Закрыть профиль (Esc)">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 1. NOT AUTHENTICATED: Login & Register Tabs -->
+      <div id="drawerAuthSection" class="drawer-auth-section">
+        <div class="auth-tabs-switcher">
+          <button type="button" class="auth-tab-btn active" id="btnTabLogin">Вход</button>
+          <button type="button" class="auth-tab-btn" id="btnTabRegister">Регистрация</button>
+        </div>
+
+        <!-- Login Form -->
+        <form id="formLogin" class="auth-form">
+          <div class="form-group">
+            <label for="loginUsername">Имя пользователя / Никнейм:</label>
+            <input type="text" id="loginUsername" class="auth-input" placeholder="Введите ваш никнейм" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Пароль:</label>
+            <input type="password" id="loginPassword" class="auth-input" placeholder="Введите пароль" required autocomplete="current-password">
+          </div>
+          <div class="auth-error-msg" id="loginErrorMsg" style="display: none;"></div>
+          <button type="submit" class="btn btn-primary btn-block" id="btnLoginSubmit">
+            Войти в профиль
+          </button>
+          <p class="auth-switch-hint">
+            Нет аккаунта? <a href="#" id="linkGoToRegister">Зарегистрироваться</a>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="formRegister" class="auth-form" style="display: none;">
+          <div class="form-group">
+            <label for="regUsername">Придумайте никнейм:</label>
+            <input type="text" id="regUsername" class="auth-input" placeholder="Например: Hendrix_24" required autocomplete="username">
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Пароль:</label>
+            <input type="password" id="regPassword" class="auth-input" placeholder="Минимум 4 символа" required autocomplete="new-password">
+          </div>
+          <div class="form-group">
+            <label>Выберите аватарку:</label>
+            <div class="avatar-picker-grid" id="avatarPickerGrid">
+              <button type="button" class="avatar-choice-btn active" data-avatar="🎸">🎸</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="⚡">⚡</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="🤘">🤘</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="🎼">🎼</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="🔥">🔥</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="🚀">🚀</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="🎙️">🎙️</button>
+              <button type="button" class="avatar-choice-btn" data-avatar="😎">😎</button>
+            </div>
+            <input type="hidden" id="regAvatarVal" value="🎸">
+          </div>
+          <div class="auth-error-msg" id="regErrorMsg" style="display: none;"></div>
+          <button type="submit" class="btn btn-accent btn-block" id="btnRegisterSubmit">
+            Создать аккаунт
+          </button>
+          <p class="auth-switch-hint">
+            Уже есть аккаунт? <a href="#" id="linkGoToLogin">Войти</a>
+          </p>
+        </form>
+      </div>
+
+      <!-- 2. AUTHENTICATED: User Profile & Saved Songs -->
+      <div id="drawerProfileSection" class="drawer-profile-section" style="display: none; flex-direction: column; width: 100%;">
+        <!-- User Info Card -->
+        <div class="profile-user-card">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar-display" id="profileAvatarDisplay">🎸</div>
+            <button type="button" class="btn-change-avatar" id="btnOpenAvatarPicker" title="Сменить аватарку">✏️</button>
+          </div>
+          <div class="profile-user-details">
+            <div class="profile-nickname-row">
+              <h3 class="profile-nickname" id="profileNickname">Гитарист</h3>
+            </div>
+            <span class="profile-badge">Guitar AI Studio Pro</span>
+          </div>
+          <button type="button" class="btn-logout" id="btnLogout" title="Выйти из аккаунта">Выйти</button>
+        </div>
+
+        <!-- Inline Avatar Selector Panel (collapsible) -->
+        <div class="quick-avatar-panel" id="quickAvatarPanel" style="display: none;">
+          <div class="quick-avatar-title">Выберите новую аватарку:</div>
+          <div class="avatar-picker-grid" id="quickAvatarGrid">
+            <button type="button" class="avatar-choice-btn" data-avatar="🎸">🎸</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="⚡">⚡</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🤘">🤘</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🎼">🎼</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🔥">🔥</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🚀">🚀</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🎙️">🎙️</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="😎">😎</button>
+          </div>
+        </div>
+
+        <!-- Saved Songs & Tabs Section -->
+        <div class="saved-songs-block">
+          <div class="saved-songs-header">
+            <div class="saved-songs-title">
+              <span>🎵 Сохранённые песни</span>
+              <span class="saved-count-badge" id="savedCountBadge">0</span>
+            </div>
+            <button type="button" class="btn-refresh-saved" id="btnRefreshSaved" title="Обновить список">↻</button>
+          </div>
+          <p class="saved-songs-hint">Кликните на песню, чтобы сразу загрузить её в плеер и открыть табы:</p>
+
+          <!-- List Container -->
+          <div class="saved-songs-list" id="savedSongsList">
+            <div class="saved-empty-state">
+              <div class="empty-icon">📂</div>
+              <h4>Нет сохранённых песен</h4>
+              <p>Выделите фрагмент любой песни, снимите табы и нажмите кнопку «⭐ Сохранить в профиль»!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
   <!-- Audio Elements -->
   <audio id="audioElement" preload="auto"></audio>
   <audio id="audioStemGuitar" preload="auto"></audio>
   <audio id="audioStemNoGuitar" preload="auto"></audio>
 
-  <script src="app.js?v=3.0"></script>
+  <script src="app.js?v=7.0"></script>
 </body>
 </html>

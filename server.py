@@ -22,6 +22,7 @@ sys.path.insert(0, str(ROOT_DIR))
 
 from chord_detector import ChordDetector
 from stem_extractor import slice_audio, check_stems_exist
+import db
 
 WEB_DIR = ROOT_DIR / "web"
 UPLOADS_DIR = ROOT_DIR / "uploads"
@@ -89,10 +90,60 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
         self.send_response(HTTPStatus.NO_CONTENT)
         self.end_headers()
 
+    def _get_current_user(self) -> Optional[dict]:
+        # 1. Bearer token in Authorization header
+        auth_header = self.headers.get("Authorization", "")
+        if auth_header.startswith("Bearer "):
+            token = auth_header[7:].strip()
+            user = db.get_user_by_token(token)
+            if user:
+                return user
+
+        # 2. Cookie session_token
+        cookie_header = self.headers.get("Cookie", "")
+        if cookie_header:
+            for item in cookie_header.split(";"):
+                item = item.strip()
+                if item.startswith("session_token="):
+                    token = item[len("session_token=") :].strip()
+                    user = db.get_user_by_token(token)
+                    if user:
+                        return user
+        return None
+
+    def _send_json(self, data: dict, status: int = HTTPStatus.OK, set_cookie: Optional[str] = None):
+        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
+        if set_cookie:
+            self.send_header("Set-Cookie", set_cookie)
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_GET(self):
         parsed = urlparse(self.path)
         path = parsed.path
         query = parse_qs(parsed.query)
+
+        # 0. API: Auth - Get current user profile
+        if path == "/api/auth/me":
+            user = self._get_current_user()
+            if user:
+                self._send_json({"authenticated": True, "user": user})
+            else:
+                self._send_json({"authenticated": False, "user": None})
+            return
+
+        # 0.1 API: User - Get saved songs list
+        if path == "/api/user/saved-songs":
+            user = self._get_current_user()
+            if not user:
+                self._send_json({"error": "Требуется авторизация"}, status=HTTPStatus.UNAUTHORIZED)
+                return
+            songs = db.get_user_saved_songs(user["id"])
+            self._send_json({"songs": songs})
+            return
 
         # 1. API: List available tracks
         if path == "/api/tracks":
@@ -125,6 +176,32 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
         parsed = urlparse(self.path)
         path = parsed.path
 
+        # 0. Auth APIs
+        if path == "/api/auth/register":
+            self._handle_register()
+            return
+
+        if path == "/api/auth/login":
+            self._handle_login()
+            return
+
+        if path == "/api/auth/logout":
+            self._handle_logout()
+            return
+
+        if path == "/api/auth/update-avatar":
+            self._handle_update_avatar()
+            return
+
+        # 0.1 User Saved Songs APIs
+        if path == "/api/user/saved-songs":
+            self._handle_save_song()
+            return
+
+        if path == "/api/user/saved-songs/delete":
+            self._handle_delete_saved_song()
+            return
+
         # 1. API: Upload audio
         if path == "/api/upload":
             self._handle_upload()
@@ -142,13 +219,145 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
 
         self._send_json({"error": "Endpoint not found"}, status=HTTPStatus.NOT_FOUND)
 
-    def _send_json(self, data: dict, status: int = HTTPStatus.OK):
-        body = json.dumps(data, ensure_ascii=False).encode("utf-8")
-        self.send_response(status)
-        self.send_header("Content-Type", "application/json; charset=utf-8")
-        self.send_header("Content-Length", str(len(body)))
-        self.end_headers()
-        self.wfile.write(body)
+    # --- Auth & User Profile Handlers ---
+    def _handle_register(self):
+        try:
+            content_len = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(content_len).decode("utf-8"))
+            username = body.get("username", "")
+            password = body.get("password", "")
+            avatar_url = body.get("avatar_url", "")
+
+            user = db.create_user(username, password, avatar_url)
+            token = db.create_session(user["id"])
+            cookie = f"session_token={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000"
+
+            self._send_json({
+                "success": True,
+                "token": token,
+                "user": user,
+                "message": f"Добро пожаловать, {user['username']}!",
+            }, set_cookie=cookie)
+        except ValueError as ve:
+            self._send_json({"error": str(ve)}, status=HTTPStatus.BAD_REQUEST)
+        except Exception as e:
+            self._send_json({"error": f"Ошибка регистрации: {str(e)}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def _handle_login(self):
+        try:
+            content_len = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(content_len).decode("utf-8"))
+            username = body.get("username", "")
+            password = body.get("password", "")
+
+            user = db.authenticate_user(username, password)
+            if not user:
+                self._send_json({"error": "Неверное имя пользователя или пароль"}, status=HTTPStatus.UNAUTHORIZED)
+                return
+
+            token = db.create_session(user["id"])
+            cookie = f"session_token={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age=2592000"
+
+            self._send_json({
+                "success": True,
+                "token": token,
+                "user": user,
+                "message": f"С возвращением, {user['username']}!",
+            }, set_cookie=cookie)
+        except Exception as e:
+            self._send_json({"error": f"Ошибка авторизации: {str(e)}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def _handle_logout(self):
+        auth_header = self.headers.get("Authorization", "")
+        token = auth_header[7:].strip() if auth_header.startswith("Bearer ") else ""
+        if not token:
+            cookie_header = self.headers.get("Cookie", "")
+            for item in cookie_header.split(";"):
+                if item.strip().startswith("session_token="):
+                    token = item.strip()[len("session_token=") :].strip()
+                    break
+
+        if token:
+            db.delete_session(token)
+
+        clear_cookie = "session_token=; Path=/; Expires=Thu, 01 Jan 1970 00:00:00 GMT; HttpOnly"
+        self._send_json({"success": True, "message": "Вы успешно вышли"}, set_cookie=clear_cookie)
+
+    def _handle_update_avatar(self):
+        user = self._get_current_user()
+        if not user:
+            self._send_json({"error": "Требуется авторизация"}, status=HTTPStatus.UNAUTHORIZED)
+            return
+        try:
+            content_len = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(content_len).decode("utf-8"))
+            avatar_url = body.get("avatar_url", "").strip()
+            if not avatar_url:
+                self._send_json({"error": "Аватарка не может быть пустой"}, status=HTTPStatus.BAD_REQUEST)
+                return
+
+            db.update_user_avatar(user["id"], avatar_url)
+            user["avatar_url"] = avatar_url
+            self._send_json({"success": True, "user": user})
+        except Exception as e:
+            self._send_json({"error": f"Ошибка обновления: {str(e)}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def _handle_save_song(self):
+        user = self._get_current_user()
+        if not user:
+            self._send_json({"error": "Войдите в аккаунт, чтобы сохранять песни в профиль!"}, status=HTTPStatus.UNAUTHORIZED)
+            return
+
+        try:
+            content_len = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(content_len).decode("utf-8"))
+
+            title = body.get("title", "")
+            filename = body.get("filename", "")
+            snippet_start = float(body.get("snippet_start", 0.0))
+            snippet_end = float(body.get("snippet_end", 0.0))
+            tab_text = body.get("tab_text", "")
+            structured_tab = body.get("structured_tab", [])
+            notes = body.get("notes", [])
+            chords = body.get("chords", [])
+
+            if not filename:
+                self._send_json({"error": "Не указан файл песни"}, status=HTTPStatus.BAD_REQUEST)
+                return
+
+            saved = db.save_song(
+                user_id=user["id"],
+                title=title,
+                filename=filename,
+                snippet_start=snippet_start,
+                snippet_end=snippet_end,
+                tab_text=tab_text,
+                structured_tab=structured_tab,
+                notes=notes,
+                chords=chords,
+            )
+            self._send_json({"success": True, "song": saved, "message": "Песня успешно сохранена в профиль!"})
+        except Exception as e:
+            self._send_json({"error": f"Ошибка сохранения: {str(e)}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
+
+    def _handle_delete_saved_song(self):
+        user = self._get_current_user()
+        if not user:
+            self._send_json({"error": "Требуется авторизация"}, status=HTTPStatus.UNAUTHORIZED)
+            return
+
+        try:
+            content_len = int(self.headers.get("Content-Length", 0))
+            body = json.loads(self.rfile.read(content_len).decode("utf-8"))
+            song_id = int(body.get("id", 0))
+
+            deleted = db.delete_saved_song(user["id"], song_id)
+            if deleted:
+                self._send_json({"success": True, "message": "Песня удалена из сохранённых"})
+            else:
+                self._send_json({"error": "Запись не найдена"}, status=HTTPStatus.NOT_FOUND)
+        except Exception as e:
+            self._send_json({"error": f"Ошибка удаления: {str(e)}"}, status=HTTPStatus.INTERNAL_SERVER_ERROR)
 
     def _handle_list_tracks(self):
         tracks = []
@@ -410,6 +619,9 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
             res = get_tab_extractor().transcribe(target_slice)
             elapsed = time.time() - t0
 
+            from tab_converter import STRING_NAMES
+            note_names = ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"]
+
             notes_payload = [
                 {
                     "pitch": n.pitch,
@@ -420,9 +632,40 @@ class StudioRequestHandler(SimpleHTTPRequestHandler):
                 for n in res.notes
             ]
 
+            structured_slices = []
+            for sl, fingering in (res.solved_slices or []):
+                slice_notes = []
+                for n in sl.notes:
+                    pos = fingering.get(n.pitch)
+                    if pos:
+                        name = note_names[n.pitch % 12]
+                        octave = n.pitch // 12 - 1
+                        slice_notes.append({
+                            "pitch": n.pitch,
+                            "note_name": f"{name}{octave}",
+                            "note_simple": name,
+                            "string": pos.string,
+                            "string_name": STRING_NAMES.get(pos.string, str(pos.string)),
+                            "fret": pos.fret,
+                            "start": round(n.start_time + start_time, 2),
+                            "end": round(n.end_time + start_time, 2),
+                            "rel_start": round(n.start_time, 2),
+                            "rel_end": round(n.end_time, 2),
+                            "confidence": round(n.velocity, 2),
+                        })
+                if slice_notes:
+                    structured_slices.append({
+                        "start": round(sl.start_time + start_time, 2),
+                        "end": round(sl.end_time + start_time, 2),
+                        "rel_start": round(sl.start_time, 2),
+                        "rel_end": round(sl.end_time, 2),
+                        "notes": slice_notes,
+                    })
+
             self._send_json(
                 {
                     "tab": res.ascii_tab,
+                    "structured_tab": structured_slices,
                     "notes": notes_payload,
                     "num_notes": len(res.notes),
                     "snippet_start": round(start_time, 2),

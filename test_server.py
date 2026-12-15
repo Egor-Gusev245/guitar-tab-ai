@@ -42,14 +42,24 @@ def test_updates():
     assert "stemsMixer" in html, "HTML missing stems mixer"
     assert "btnMuteGuitar" in html, "HTML missing mute button"
     assert "chkDemucsTabs" in html, "HTML missing chkDemucsTabs"
+    assert "tabViewSwitcher" in html, "HTML missing tabViewSwitcher"
+    assert "visualTabViewer" in html, "HTML missing visualTabViewer"
+    assert "fretboardViewer" in html, "HTML missing fretboardViewer"
     assert "--accent-purple" in css, "CSS missing purple theme"
     assert ".demucs-toggle" in css, "CSS missing demucs toggle style"
+    assert ".visual-tab-viewer" in css, "CSS missing visual tab style"
+    assert ".fretboard-viewer" in css, "CSS missing fretboard style"
+    assert "speedControllerBox" in html, "HTML missing speedControllerBox"
+    assert ".speed-controller-box" in css, "CSS missing speed controller style"
+    assert "setPlaybackSpeed" in js, "JS missing setPlaybackSpeed"
     assert "isStemMode" in js, "JS missing stem mode logic"
     assert "guitar_volume" in js, "JS missing guitar_volume payload"
+    assert "renderVisualTab" in js, "JS missing renderVisualTab"
+    assert "buildFretboardGrid" in js, "JS missing buildFretboardGrid"
 
     # 5. Verify clean_guitar_notes & de-octave
     from tab_extractor import clean_guitar_notes
-    from tab_converter import NoteEvent
+    from tab_converter import NoteEvent, notes_to_tab
     test_notes = [
         NoteEvent(pitch=64, start_time=0.1, end_time=0.3, velocity=0.7),
         NoteEvent(pitch=64, start_time=0.32, end_time=0.6, velocity=0.8),  # should merge
@@ -60,6 +70,13 @@ def test_updates():
     assert cleaned[0].pitch == 64, f"Expected pitch 64, got {cleaned[0].pitch}"
     assert cleaned[0].end_time >= 0.6, "End time not extended"
     print("5. Note cleaner and de-octave filter: PASSED (Merged notes & dropped octave overtones)")
+
+    # 6. Verify tab solver for standard tuning
+    std_tab = notes_to_tab(cleaned)
+    assert "e|" in std_tab, f"Standard tab should have 'e|': {std_tab}"
+    print("6. Guitar tab solver: PASSED (Standard tuning tab rendered successfully)")
+
+    print("4. Web assets and theme verified: PASSED (Speed Trainer & Standard Tuning verified)")
 
     print("4. Web assets and theme verified: PASSED (Black-Violet-White theme + Demucs Mixer)")
     print("\nALL VERIFICATIONS PASSED!")

@@ -21,7 +21,13 @@ from basic_pitch.constants import (
 
 from tab_converter import (
     NoteEvent,
+    GuitarFretboard,
+    TablatureSolver,
+    AsciiTabFormatter,
     notes_to_tab,
+    TUNINGS,
+    STANDARD_TUNING,
+    TUNING_STRING_NAMES,
 )
 
 
@@ -32,6 +38,7 @@ class TranscriptionResult:
     notes: List[NoteEvent]
     midi_data: Optional[pretty_midi.PrettyMIDI]
     raw_events: List[Tuple]
+    solved_slices: Optional[List[Tuple]] = None
 
     def save_tab(self, output_path: Path) -> None:
         """Saves ASCII tablature to a text file."""
@@ -153,7 +160,7 @@ class GuitarTabExtractor:
 
     def transcribe(self, guitar_audio_path: Path) -> TranscriptionResult:
         """
-        Runs Spotify Basic Pitch ONNX inference and generates guitar tablature.
+        Runs Spotify Basic Pitch ONNX inference and generates guitar tablature in standard tuning.
         """
         guitar_audio_path = Path(guitar_audio_path).resolve()
         if not guitar_audio_path.exists():
@@ -182,7 +189,6 @@ class GuitarTabExtractor:
         )
 
         # Step 3: Convert frame indices to seconds and MIDI pitches
-        # Note: output_to_notes_polyphonic already returns absolute MIDI pitch (freq_idx + MIDI_OFFSET)
         notes: List[NoteEvent] = []
         raw_events: List[Tuple] = []
 
@@ -212,11 +218,11 @@ class GuitarTabExtractor:
         cleaned_notes = clean_guitar_notes(notes, merge_gap=0.12, deoctave=True)
 
         # Step 5: Solve guitar fretboard positions & render ASCII tab
-        ascii_tab = notes_to_tab(
-            cleaned_notes,
-            max_line_width=self.max_line_width,
-            max_hand_span=self.max_hand_span,
-        )
+        fretboard = GuitarFretboard(max_hand_span=self.max_hand_span)
+        solver = TablatureSolver(fretboard=fretboard)
+        solved_slices = solver.solve(cleaned_notes)
+        formatter = AsciiTabFormatter(max_line_width=self.max_line_width)
+        ascii_tab = formatter.format(solved_slices)
 
         return TranscriptionResult(
             audio_path=guitar_audio_path,
@@ -224,4 +230,5 @@ class GuitarTabExtractor:
             notes=cleaned_notes,
             midi_data=None,
             raw_events=raw_events,
+            solved_slices=solved_slices,
         )

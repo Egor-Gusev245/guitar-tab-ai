@@ -1,0 +1,986 @@
+{
+  "file": "Sum_41_-_Still_Waiting_47958760 (1).mp3",
+  "duration": 159.283,
+  "segments": [
+    {
+      "start": 0.0,
+      "end": 1.393,
+      "duration": 1.393,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 1.393,
+      "end": 3.437,
+      "duration": 2.043,
+      "chord": "G",
+      "confidence": 0.695
+    },
+    {
+      "start": 3.437,
+      "end": 5.108,
+      "duration": 1.672,
+      "chord": "Gm",
+      "confidence": 0.726
+    },
+    {
+      "start": 5.108,
+      "end": 6.409,
+      "duration": 1.3,
+      "chord": "Bm",
+      "confidence": 0.729
+    },
+    {
+      "start": 6.409,
+      "end": 10.124,
+      "duration": 3.715,
+      "chord": "G",
+      "confidence": 0.731
+    },
+    {
+      "start": 10.124,
+      "end": 11.703,
+      "duration": 1.579,
+      "chord": "D",
+      "confidence": 0.731
+    },
+    {
+      "start": 11.703,
+      "end": 12.074,
+      "duration": 0.372,
+      "chord": "E",
+      "confidence": 0.788
+    },
+    {
+      "start": 12.074,
+      "end": 13.003,
+      "duration": 0.929,
+      "chord": "Em",
+      "confidence": 0.87
+    },
+    {
+      "start": 12.725,
+      "end": 14.303,
+      "duration": 1.579,
+      "chord": "C",
+      "confidence": 0.687
+    },
+    {
+      "start": 14.303,
+      "end": 15.418,
+      "duration": 1.115,
+      "chord": "Em",
+      "confidence": 0.856
+    },
+    {
+      "start": 15.418,
+      "end": 16.904,
+      "duration": 1.486,
+      "chord": "C",
+      "confidence": 0.717
+    },
+    {
+      "start": 16.904,
+      "end": 18.112,
+      "duration": 1.207,
+      "chord": "Em",
+      "confidence": 0.776
+    },
+    {
+      "start": 18.112,
+      "end": 19.226,
+      "duration": 1.115,
+      "chord": "C",
+      "confidence": 0.701
+    },
+    {
+      "start": 19.226,
+      "end": 20.526,
+      "duration": 1.3,
+      "chord": "Em",
+      "confidence": 0.811
+    },
+    {
+      "start": 20.526,
+      "end": 20.991,
+      "duration": 0.464,
+      "chord": "C",
+      "confidence": 0.744
+    },
+    {
+      "start": 20.991,
+      "end": 21.827,
+      "duration": 0.836,
+      "chord": "B",
+      "confidence": 0.487
+    },
+    {
+      "start": 21.827,
+      "end": 22.756,
+      "duration": 0.929,
+      "chord": "E",
+      "confidence": 0.625
+    },
+    {
+      "start": 22.756,
+      "end": 23.127,
+      "duration": 0.372,
+      "chord": "Em",
+      "confidence": 0.501
+    },
+    {
+      "start": 23.127,
+      "end": 24.056,
+      "duration": 0.929,
+      "chord": "B",
+      "confidence": 0.51
+    },
+    {
+      "start": 24.056,
+      "end": 24.892,
+      "duration": 0.836,
+      "chord": "E",
+      "confidence": 0.703
+    },
+    {
+      "start": 24.892,
+      "end": 25.542,
+      "duration": 0.65,
+      "chord": "B",
+      "confidence": 0.622
+    },
+    {
+      "start": 25.542,
+      "end": 25.913,
+      "duration": 0.372,
+      "chord": "Bm",
+      "confidence": 0.609
+    },
+    {
+      "start": 25.913,
+      "end": 26.657,
+      "duration": 0.743,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 26.657,
+      "end": 29.722,
+      "duration": 3.065,
+      "chord": "E",
+      "confidence": 0.523
+    },
+    {
+      "start": 29.722,
+      "end": 30.465,
+      "duration": 0.743,
+      "chord": "G",
+      "confidence": 0.705
+    },
+    {
+      "start": 30.465,
+      "end": 32.136,
+      "duration": 1.672,
+      "chord": "Am",
+      "confidence": 0.47
+    },
+    {
+      "start": 32.136,
+      "end": 32.601,
+      "duration": 0.464,
+      "chord": "Em",
+      "confidence": 0.454
+    },
+    {
+      "start": 32.601,
+      "end": 32.972,
+      "duration": 0.372,
+      "chord": "E",
+      "confidence": 0.583
+    },
+    {
+      "start": 32.972,
+      "end": 33.622,
+      "duration": 0.65,
+      "chord": "Am",
+      "confidence": 0.391
+    },
+    {
+      "start": 33.622,
+      "end": 34.087,
+      "duration": 0.464,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 34.087,
+      "end": 35.944,
+      "duration": 1.858,
+      "chord": "E",
+      "confidence": 0.558
+    },
+    {
+      "start": 35.944,
+      "end": 36.316,
+      "duration": 0.372,
+      "chord": "G",
+      "confidence": 0.858
+    },
+    {
+      "start": 36.316,
+      "end": 36.873,
+      "duration": 0.557,
+      "chord": "Em",
+      "confidence": 0.831
+    },
+    {
+      "start": 36.873,
+      "end": 38.452,
+      "duration": 1.579,
+      "chord": "E",
+      "confidence": 0.627
+    },
+    {
+      "start": 38.452,
+      "end": 39.474,
+      "duration": 1.022,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 39.474,
+      "end": 40.681,
+      "duration": 1.207,
+      "chord": "G",
+      "confidence": 0.663
+    },
+    {
+      "start": 40.681,
+      "end": 41.146,
+      "duration": 0.464,
+      "chord": "B",
+      "confidence": 0.625
+    },
+    {
+      "start": 41.146,
+      "end": 41.796,
+      "duration": 0.65,
+      "chord": "F#",
+      "confidence": 0.687
+    },
+    {
+      "start": 41.796,
+      "end": 42.167,
+      "duration": 0.372,
+      "chord": "B",
+      "confidence": 0.566
+    },
+    {
+      "start": 42.167,
+      "end": 42.725,
+      "duration": 0.557,
+      "chord": "F#",
+      "confidence": 0.586
+    },
+    {
+      "start": 42.725,
+      "end": 44.211,
+      "duration": 1.486,
+      "chord": "Em",
+      "confidence": 0.693
+    },
+    {
+      "start": 44.211,
+      "end": 47.09,
+      "duration": 2.879,
+      "chord": "G",
+      "confidence": 0.741
+    },
+    {
+      "start": 47.09,
+      "end": 47.926,
+      "duration": 0.836,
+      "chord": "Bm",
+      "confidence": 0.644
+    },
+    {
+      "start": 47.926,
+      "end": 50.341,
+      "duration": 2.415,
+      "chord": "Em",
+      "confidence": 0.667
+    },
+    {
+      "start": 50.341,
+      "end": 51.084,
+      "duration": 0.743,
+      "chord": "G",
+      "confidence": 0.776
+    },
+    {
+      "start": 51.084,
+      "end": 52.57,
+      "duration": 1.486,
+      "chord": "D",
+      "confidence": 0.588
+    },
+    {
+      "start": 52.57,
+      "end": 53.406,
+      "duration": 0.836,
+      "chord": "Bm",
+      "confidence": 0.693
+    },
+    {
+      "start": 53.406,
+      "end": 54.149,
+      "duration": 0.743,
+      "chord": "Em",
+      "confidence": 0.763
+    },
+    {
+      "start": 54.149,
+      "end": 54.985,
+      "duration": 0.836,
+      "chord": "C",
+      "confidence": 0.737
+    },
+    {
+      "start": 54.985,
+      "end": 55.449,
+      "duration": 0.464,
+      "chord": "G",
+      "confidence": 0.481
+    },
+    {
+      "start": 55.449,
+      "end": 56.657,
+      "duration": 1.207,
+      "chord": "Em",
+      "confidence": 0.817
+    },
+    {
+      "start": 56.657,
+      "end": 57.585,
+      "duration": 0.929,
+      "chord": "C",
+      "confidence": 0.633
+    },
+    {
+      "start": 57.585,
+      "end": 57.957,
+      "duration": 0.372,
+      "chord": "Bm",
+      "confidence": 0.604
+    },
+    {
+      "start": 57.957,
+      "end": 59.35,
+      "duration": 1.393,
+      "chord": "E",
+      "confidence": 0.642
+    },
+    {
+      "start": 59.35,
+      "end": 60.279,
+      "duration": 0.929,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 60.279,
+      "end": 65.016,
+      "duration": 4.737,
+      "chord": "E",
+      "confidence": 0.69
+    },
+    {
+      "start": 65.016,
+      "end": 66.223,
+      "duration": 1.207,
+      "chord": "Bm",
+      "confidence": 0.571
+    },
+    {
+      "start": 66.223,
+      "end": 66.688,
+      "duration": 0.464,
+      "chord": "Gm",
+      "confidence": 0.426
+    },
+    {
+      "start": 66.688,
+      "end": 67.988,
+      "duration": 1.3,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 67.988,
+      "end": 69.288,
+      "duration": 1.3,
+      "chord": "E",
+      "confidence": 0.78
+    },
+    {
+      "start": 69.288,
+      "end": 69.66,
+      "duration": 0.372,
+      "chord": "A#m",
+      "confidence": 0.412
+    },
+    {
+      "start": 69.66,
+      "end": 70.124,
+      "duration": 0.464,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 70.124,
+      "end": 72.539,
+      "duration": 2.415,
+      "chord": "E",
+      "confidence": 0.653
+    },
+    {
+      "start": 72.539,
+      "end": 73.096,
+      "duration": 0.557,
+      "chord": "Em",
+      "confidence": 0.803
+    },
+    {
+      "start": 73.096,
+      "end": 74.582,
+      "duration": 1.486,
+      "chord": "E",
+      "confidence": 0.634
+    },
+    {
+      "start": 74.582,
+      "end": 75.697,
+      "duration": 1.115,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 75.697,
+      "end": 76.161,
+      "duration": 0.464,
+      "chord": "G",
+      "confidence": 0.697
+    },
+    {
+      "start": 76.161,
+      "end": 76.533,
+      "duration": 0.372,
+      "chord": "Gm",
+      "confidence": 0.538
+    },
+    {
+      "start": 76.533,
+      "end": 77.183,
+      "duration": 0.65,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 77.183,
+      "end": 79.134,
+      "duration": 1.95,
+      "chord": "F#",
+      "confidence": 0.657
+    },
+    {
+      "start": 79.134,
+      "end": 80.805,
+      "duration": 1.672,
+      "chord": "Em",
+      "confidence": 0.684
+    },
+    {
+      "start": 80.805,
+      "end": 83.313,
+      "duration": 2.508,
+      "chord": "G",
+      "confidence": 0.766
+    },
+    {
+      "start": 83.313,
+      "end": 84.242,
+      "duration": 0.929,
+      "chord": "Bm",
+      "confidence": 0.646
+    },
+    {
+      "start": 84.242,
+      "end": 86.564,
+      "duration": 2.322,
+      "chord": "Em",
+      "confidence": 0.648
+    },
+    {
+      "start": 86.564,
+      "end": 88.05,
+      "duration": 1.486,
+      "chord": "G",
+      "confidence": 0.708
+    },
+    {
+      "start": 88.05,
+      "end": 90.093,
+      "duration": 2.043,
+      "chord": "B",
+      "confidence": 0.621
+    },
+    {
+      "start": 90.093,
+      "end": 91.208,
+      "duration": 1.115,
+      "chord": "E",
+      "confidence": 0.65
+    },
+    {
+      "start": 91.208,
+      "end": 93.158,
+      "duration": 1.95,
+      "chord": "C",
+      "confidence": 0.749
+    },
+    {
+      "start": 93.158,
+      "end": 94.273,
+      "duration": 1.115,
+      "chord": "Em",
+      "confidence": 0.646
+    },
+    {
+      "start": 94.273,
+      "end": 95.016,
+      "duration": 0.743,
+      "chord": "B",
+      "confidence": 0.627
+    },
+    {
+      "start": 95.016,
+      "end": 96.223,
+      "duration": 1.207,
+      "chord": "E",
+      "confidence": 0.722
+    },
+    {
+      "start": 96.223,
+      "end": 97.245,
+      "duration": 1.022,
+      "chord": "C",
+      "confidence": 0.732
+    },
+    {
+      "start": 97.245,
+      "end": 97.617,
+      "duration": 0.372,
+      "chord": "D",
+      "confidence": 0.504
+    },
+    {
+      "start": 97.617,
+      "end": 98.545,
+      "duration": 0.929,
+      "chord": "G",
+      "confidence": 0.579
+    },
+    {
+      "start": 98.545,
+      "end": 99.289,
+      "duration": 0.743,
+      "chord": "Am",
+      "confidence": 0.458
+    },
+    {
+      "start": 99.289,
+      "end": 100.496,
+      "duration": 1.207,
+      "chord": "Em",
+      "confidence": 0.844
+    },
+    {
+      "start": 100.496,
+      "end": 102.446,
+      "duration": 1.95,
+      "chord": "G",
+      "confidence": 0.776
+    },
+    {
+      "start": 102.446,
+      "end": 103.004,
+      "duration": 0.557,
+      "chord": "Em",
+      "confidence": 0.722
+    },
+    {
+      "start": 103.004,
+      "end": 103.468,
+      "duration": 0.464,
+      "chord": "G",
+      "confidence": 0.64
+    },
+    {
+      "start": 103.468,
+      "end": 103.84,
+      "duration": 0.372,
+      "chord": "Am",
+      "confidence": 0.43
+    },
+    {
+      "start": 103.84,
+      "end": 104.304,
+      "duration": 0.464,
+      "chord": "G",
+      "confidence": 0.549
+    },
+    {
+      "start": 104.304,
+      "end": 105.419,
+      "duration": 1.115,
+      "chord": "Em",
+      "confidence": 0.831
+    },
+    {
+      "start": 105.419,
+      "end": 106.812,
+      "duration": 1.393,
+      "chord": "G",
+      "confidence": 0.674
+    },
+    {
+      "start": 106.812,
+      "end": 109.412,
+      "duration": 2.601,
+      "chord": "Em",
+      "confidence": 0.64
+    },
+    {
+      "start": 109.412,
+      "end": 110.434,
+      "duration": 1.022,
+      "chord": "E",
+      "confidence": 0.789
+    },
+    {
+      "start": 110.434,
+      "end": 110.991,
+      "duration": 0.557,
+      "chord": "C",
+      "confidence": 0.592
+    },
+    {
+      "start": 110.991,
+      "end": 111.642,
+      "duration": 0.65,
+      "chord": "E",
+      "confidence": 0.852
+    },
+    {
+      "start": 111.549,
+      "end": 113.406,
+      "duration": 1.858,
+      "chord": "G",
+      "confidence": 0.789
+    },
+    {
+      "start": 113.406,
+      "end": 113.778,
+      "duration": 0.372,
+      "chord": "B",
+      "confidence": 0.459
+    },
+    {
+      "start": 113.778,
+      "end": 114.149,
+      "duration": 0.372,
+      "chord": "F#",
+      "confidence": 0.679
+    },
+    {
+      "start": 114.149,
+      "end": 115.45,
+      "duration": 1.3,
+      "chord": "E",
+      "confidence": 0.799
+    },
+    {
+      "start": 115.45,
+      "end": 115.821,
+      "duration": 0.372,
+      "chord": "C",
+      "confidence": 0.762
+    },
+    {
+      "start": 115.821,
+      "end": 116.286,
+      "duration": 0.464,
+      "chord": "Em",
+      "confidence": 0.588
+    },
+    {
+      "start": 116.286,
+      "end": 116.657,
+      "duration": 0.372,
+      "chord": "C",
+      "confidence": 0.604
+    },
+    {
+      "start": 116.657,
+      "end": 118.05,
+      "duration": 1.393,
+      "chord": "G",
+      "confidence": 0.863
+    },
+    {
+      "start": 118.05,
+      "end": 118.7,
+      "duration": 0.65,
+      "chord": "B",
+      "confidence": 0.713
+    },
+    {
+      "start": 118.7,
+      "end": 119.072,
+      "duration": 0.372,
+      "chord": "D",
+      "confidence": 0.461
+    },
+    {
+      "start": 119.072,
+      "end": 120.465,
+      "duration": 1.393,
+      "chord": "E",
+      "confidence": 0.824
+    },
+    {
+      "start": 120.465,
+      "end": 121.673,
+      "duration": 1.207,
+      "chord": "C",
+      "confidence": 0.66
+    },
+    {
+      "start": 121.673,
+      "end": 122.973,
+      "duration": 1.3,
+      "chord": "G",
+      "confidence": 0.777
+    },
+    {
+      "start": 122.973,
+      "end": 123.623,
+      "duration": 0.65,
+      "chord": "B",
+      "confidence": 0.62
+    },
+    {
+      "start": 123.623,
+      "end": 123.995,
+      "duration": 0.372,
+      "chord": "Em",
+      "confidence": 0.458
+    },
+    {
+      "start": 123.995,
+      "end": 124.923,
+      "duration": 0.929,
+      "chord": "E",
+      "confidence": 0.709
+    },
+    {
+      "start": 124.923,
+      "end": 126.781,
+      "duration": 1.858,
+      "chord": "Bm",
+      "confidence": 0.572
+    },
+    {
+      "start": 126.781,
+      "end": 127.896,
+      "duration": 1.115,
+      "chord": "G",
+      "confidence": 0.685
+    },
+    {
+      "start": 127.896,
+      "end": 129.474,
+      "duration": 1.579,
+      "chord": "B",
+      "confidence": 0.655
+    },
+    {
+      "start": 129.474,
+      "end": 130.496,
+      "duration": 1.022,
+      "chord": "E",
+      "confidence": 0.65
+    },
+    {
+      "start": 130.496,
+      "end": 131.146,
+      "duration": 0.65,
+      "chord": "C",
+      "confidence": 0.634
+    },
+    {
+      "start": 131.146,
+      "end": 131.704,
+      "duration": 0.557,
+      "chord": "Bm",
+      "confidence": 0.55
+    },
+    {
+      "start": 131.704,
+      "end": 132.168,
+      "duration": 0.464,
+      "chord": "G",
+      "confidence": 0.692
+    },
+    {
+      "start": 132.168,
+      "end": 133.004,
+      "duration": 0.836,
+      "chord": "Bm",
+      "confidence": 0.639
+    },
+    {
+      "start": 133.004,
+      "end": 133.375,
+      "duration": 0.372,
+      "chord": "B",
+      "confidence": 0.441
+    },
+    {
+      "start": 133.375,
+      "end": 134.211,
+      "duration": 0.836,
+      "chord": "N",
+      "confidence": 0.0
+    },
+    {
+      "start": 134.211,
+      "end": 134.583,
+      "duration": 0.372,
+      "chord": "F#",
+      "confidence": 0.562
+    },
+    {
+      "start": 134.583,
+      "end": 135.326,
+      "duration": 0.743,
+      "chord": "Bm",
+      "confidence": 0.566
+    },
+    {
+      "start": 135.326,
+      "end": 135.697,
+      "duration": 0.372,
+      "chord": "E",
+      "confidence": 0.56
+    },
+    {
+      "start": 135.697,
+      "end": 136.812,
+      "duration": 1.115,
+      "chord": "Em",
+      "confidence": 0.645
+    },
+    {
+      "start": 136.812,
+      "end": 140.156,
+      "duration": 3.344,
+      "chord": "G",
+      "confidence": 0.73
+    },
+    {
+      "start": 140.156,
+      "end": 140.62,
+      "duration": 0.464,
+      "chord": "Bm",
+      "confidence": 0.85
+    },
+    {
+      "start": 140.62,
+      "end": 142.571,
+      "duration": 1.95,
+      "chord": "Em",
+      "confidence": 0.664
+    },
+    {
+      "start": 142.571,
+      "end": 144.428,
+      "duration": 1.858,
+      "chord": "G",
+      "confidence": 0.693
+    },
+    {
+      "start": 144.428,
+      "end": 145.728,
+      "duration": 1.3,
+      "chord": "B",
+      "confidence": 0.667
+    },
+    {
+      "start": 145.728,
+      "end": 146.843,
+      "duration": 1.115,
+      "chord": "Em",
+      "confidence": 0.749
+    },
+    {
+      "start": 146.843,
+      "end": 148.143,
+      "duration": 1.3,
+      "chord": "G",
+      "confidence": 0.594
+    },
+    {
+      "start": 148.143,
+      "end": 150.744,
+      "duration": 2.601,
+      "chord": "Bm",
+      "confidence": 0.758
+    },
+    {
+      "start": 150.744,
+      "end": 151.766,
+      "duration": 1.022,
+      "chord": "Em",
+      "confidence": 0.718
+    },
+    {
+      "start": 151.766,
+      "end": 154.18,
+      "duration": 2.415,
+      "chord": "G",
+      "confidence": 0.667
+    },
+    {
+      "start": 154.18,
+      "end": 154.645,
+      "duration": 0.464,
+      "chord": "F#m",
+      "confidence": 0.616
+    },
+    {
+      "start": 154.645,
+      "end": 157.431,
+      "duration": 2.786,
+      "chord": "B",
+      "confidence": 0.629
+    },
+    {
+      "start": 157.431,
+      "end": 159.283,
+      "duration": 1.851,
+      "chord": "N",
+      "confidence": 0.0
+    }
+  ]
+}

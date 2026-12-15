@@ -22,30 +22,26 @@ class FretPosition:
     fret: int    # 0 to max_fret (0 = open string)
 
 
-# Standard Guitar Tuning: String 1 (high E) to String 6 (low E)
-# String 1: E4 (64)
-# String 2: B3 (59)
-# String 3: G3 (55)
-# String 4: D3 (50)
-# String 5: A2 (45)
-# String 6: E2 (40)
-STANDARD_TUNING: Dict[int, int] = {
-    1: 64,  # e4
-    2: 59,  # B3
-    3: 55,  # G3
-    4: 50,  # D3
-    5: 45,  # A2
-    6: 40,  # E2
+# Guitar Tunings Dictionary
+# String 1 (high) to String 6 (low) in MIDI note numbers
+TUNINGS: Dict[str, Dict[int, int]] = {
+    "standard": {1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 40},  # e4, B3, G3, D3, A2, E2
+    "drop_d":   {1: 64, 2: 59, 3: 55, 4: 50, 5: 45, 6: 38},  # e4, B3, G3, D3, A2, D2
+    "eb":       {1: 63, 2: 58, 3: 54, 4: 49, 5: 44, 6: 39},  # eb4, Bb3, Gb3, Db3, Ab2, Eb2 (Half-step down)
+    "d_std":    {1: 62, 2: 57, 3: 53, 4: 48, 5: 43, 6: 38},  # d4, A3, F3, C3, G2, D2 (D Standard)
+    "drop_c":   {1: 62, 2: 57, 3: 53, 4: 48, 5: 43, 6: 36},  # d4, A3, F3, C3, G2, C2 (Drop C)
 }
 
-STRING_NAMES = {
-    1: "e",
-    2: "B",
-    3: "G",
-    4: "D",
-    5: "A",
-    6: "E",
+TUNING_STRING_NAMES: Dict[str, Dict[int, str]] = {
+    "standard": {1: "e", 2: "B", 3: "G", 4: "D", 5: "A", 6: "E"},
+    "drop_d":   {1: "e", 2: "B", 3: "G", 4: "D", 5: "A", 6: "D"},
+    "eb":       {1: "eb", 2: "Bb", 3: "Gb", 4: "Db", 5: "Ab", 6: "Eb"},
+    "d_std":    {1: "d", 2: "A", 3: "F", 4: "C", 5: "G", 6: "D"},
+    "drop_c":   {1: "d", 2: "A", 3: "F", 4: "C", 5: "G", 6: "C"},
 }
+
+STANDARD_TUNING: Dict[int, int] = TUNINGS["standard"]
+STRING_NAMES: Dict[int, str] = TUNING_STRING_NAMES["standard"]
 
 
 class GuitarFretboard:
@@ -303,8 +299,14 @@ class TablatureSolver:
 class AsciiTabFormatter:
     """Renders solved guitar positions into readable ASCII tablature."""
 
-    def __init__(self, max_line_width: int = 70):
+    def __init__(
+        self,
+        max_line_width: int = 70,
+        tuning: str = "standard",
+        string_names: Optional[Dict[int, str]] = None,
+    ):
         self.max_line_width = max_line_width
+        self.string_names = string_names or TUNING_STRING_NAMES.get(tuning, STRING_NAMES)
 
     def format(
         self,
@@ -321,10 +323,10 @@ class AsciiTabFormatter:
         output_blocks = []
 
         def init_block():
-            return {s: [f"{STRING_NAMES[s]}|"] for s in range(1, 7)}
+            return {s: [f"{self.string_names.get(s, str(s)).rjust(2)}|"] for s in range(1, 7)}
 
         current_block = init_block()
-        current_block_len = 2  # e.g. "e|" is 2 characters
+        current_block_len = 3  # e.g. " e|" is 3 characters
 
         for sl, fingering in solved_slices:
             # Map string -> fret string (e.g. "0", "12", "-")
@@ -413,15 +415,17 @@ def notes_to_tab(
     max_line_width: int = 70,
     onset_tolerance: float = 0.045,
     max_hand_span: int = 4,
+    tuning: str = "standard",
 ) -> str:
     """
     High-level convenience function:
     Takes a list of NoteEvent objects and returns an ASCII tablature string.
     """
-    fretboard = GuitarFretboard(max_hand_span=max_hand_span)
+    tuning_dict = TUNINGS.get(tuning, STANDARD_TUNING)
+    fretboard = GuitarFretboard(tuning=tuning_dict, max_hand_span=max_hand_span)
     solver = TablatureSolver(fretboard=fretboard, onset_tolerance=onset_tolerance)
     solved = solver.solve(notes)
-    formatter = AsciiTabFormatter(max_line_width=max_line_width)
+    formatter = AsciiTabFormatter(max_line_width=max_line_width, tuning=tuning)
     return formatter.format(solved)
 
 
@@ -430,6 +434,7 @@ def basic_pitch_to_tab(
     min_confidence: float = 0.2,
     min_duration: float = 0.05,
     max_line_width: int = 70,
+    tuning: str = "standard",
 ) -> str:
     """
     End-to-end convenience function:
@@ -440,5 +445,5 @@ def basic_pitch_to_tab(
         min_confidence=min_confidence,
         min_duration=min_duration,
     )
-    return notes_to_tab(notes, max_line_width=max_line_width)
+    return notes_to_tab(notes, max_line_width=max_line_width, tuning=tuning)
 
